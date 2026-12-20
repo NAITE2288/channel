@@ -34,19 +34,23 @@ async function init() {
     document.getElementById("sample-banner").style.display = "block";
   }
 
-  renderReserveUrgency();
+  renderChannelStatus();
   renderRoutine();
   renderHighlight();
   renderGroupCards();
   renderUpcomingCard();
   setupChartControls();
-  renderChart();
   renderTable();
+  // 그래프는 "기타 통계"를 펼쳤을 때 그립니다 (접힌 상태에선 캔버스 크기가 0)
+  const more = document.getElementById("more-stats");
+  if (more.open) renderChart();
+  if (!more.dataset.bound) {
+    more.addEventListener("toggle", () => { if (more.open) renderChart(); });
+    more.dataset.bound = "1";
+  }
 
-  document.getElementById("refresh-btn").addEventListener("click", async () => {
-    document.getElementById("refresh-btn").textContent = "새로고침 중...";
-    await init();
-  });
+  // 새로고침은 페이지를 다시 불러와서 이벤트가 겹쳐 붙지 않게 합니다
+  document.getElementById("refresh-btn").onclick = () => location.reload();
 
   document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
   applyStoredTheme();
@@ -65,7 +69,34 @@ function toggleTheme() {
   renderChart(); // re-read CSS vars for canvas colors
 }
 
-// ---------- 0. 예약발행 큐 추적 (오늘 이후 예약 개수 적은 순, 최상단) ----------
+// ---------- 0. 채널별 예약 소진일 · 다음 준비물 (화면 맨 위 한 장) ----------
+const STATUS_ROLE_TEXT = { critical: "지금 확인", warning: "곧 준비", good: "여유" };
+
+function renderChannelStatus() {
+  const list = buildChannelStatus(STATE.daily, TRACKED_CHANNELS, localTodayStr());
+  const wrap = document.getElementById("status-list");
+  wrap.innerHTML = "";
+  const urgent = list.filter((c) => c.role === "critical").length;
+  const countEl = document.getElementById("status-count");
+  countEl.textContent = urgent ? `· ${urgent}개 채널 지금 확인` : "· 모두 여유 있음";
+  countEl.className = urgent ? "is-urgent" : "";
+
+  list.forEach((c) => {
+    const row = document.createElement("div");
+    row.className = "status-row role-" + c.role;
+    row.innerHTML = `
+      <div class="s-head">
+        <span class="status-badge" style="background:var(--status-${c.role})" title="${STATUS_ROLE_TEXT[c.role]}">${c.badge}</span>
+        <span class="s-name">${c.label || c.name}</span>
+        <span class="s-until">${c.until}</span>
+      </div>
+      <div class="s-next"><span>다음 준비물</span> ${c.next}</div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+// ---------- (이전) 예약발행 큐 추적 — 현재 화면에서는 쓰지 않음 (오늘 이후 예약 개수 적은 순, 최상단) ----------
 function renderReserveUrgency() {
   const section = document.getElementById("urgency-section");
   const list = buildReserveQueueList(STATE.daily, STATE.master);

@@ -149,15 +149,15 @@ function normalizeMaster(rows) {
 function normalizeDaily(rows) {
   return rows
     .map((r) => ({
-      date: (r["날짜"] || "").trim(),
+      date: parseDateStr(r["날짜"]),
       channel: (r["채널"] || "").trim(),
       status: (r["상태"] || "").trim(),
       posts: toNumber(r["게시글수"]),
       views: toNumber(r["조회수"] ?? r["조회수/방문자수"]),
       adsenseRevenue: r["애드센스수익"] === "" || r["애드센스수익"] == null ? null : toNumber(r["애드센스수익"]),
       adsenseStatus: (r["애드센스승인상태"] || "").trim(),
-      note: (r["비고"] || "").trim(),
-      reserveDate: (r["예약발행일"] || "").trim(),
+      note: String(r["비고"] || "").trim(),
+      reserveDate: parseDateStr(r["예약발행일"]),
     }))
     .filter((r) => r.date && r.channel);
 }
@@ -167,7 +167,7 @@ function normalizeRoutine(rows) {
   const days = ROUTINE_ASSIGNED.map((s) => s.day);
   return rows
     .map((r) => ({
-      weekStart: (r["주차시작일"] || "").trim(),
+      weekStart: parseDateStr(r["주차시작일"]),
       checks: days.flatMap((day) =>
         routineDayChannelIds(day).map((channelId) => {
           const header = routineHeaderFor(day, channelId);
@@ -221,9 +221,7 @@ function latestNonEmpty(daily, channelName, field) {
 }
 
 function todayStr() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d.toISOString().slice(0, 10);
+  return localTodayStr();
 }
 
 // 채널별로 "오늘 이후로 예약발행 대기 중인 포스팅" 개수와 마지막 예약일을 일별데이터에서 직접 집계.

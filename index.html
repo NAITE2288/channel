@@ -30,64 +30,69 @@
   </header>
 
   <div class="banner" id="sample-banner" style="display:none;">
-    현재 <b>샘플 데이터</b>로 미리보기 중입니다. <code>assets/config.js</code>의 <code>CSV_URLS</code>에
-    Google 스프레드시트 "웹에 게시" CSV 링크를 넣으면 실제 데이터로 자동 전환됩니다.
+    시트를 읽지 못해 <b>샘플 데이터</b>를 보여 주고 있습니다. 시트 공유가 "링크가 있는 모든 사용자(뷰어)"인지 확인한 뒤 새로고침하세요.
   </div>
 
-  <section id="urgency-section">
-    <h2 class="section-title">🚨 지금 준비해야 할 채널 · <span id="urgency-count"></span></h2>
-    <div id="urgency-list"></div>
+  <section id="status-section">
+    <h2 class="section-title">채널별 예약 소진일 · 다음 준비물 <span id="status-count"></span></h2>
+    <div id="status-list"></div>
+    <p class="status-foot">이 화면은 루틴이 시트에 남긴 기록만 읽습니다. 직접 입력할 것은 없습니다.</p>
   </section>
 
-  <section>
-    <h2 class="section-title">주간 발행 루틴 · <span id="routine-week-label"></span></h2>
-    <div class="routine-row" id="routine-row"></div>
-  </section>
+  <details id="more-stats">
+    <summary>기타 통계 (조회수·주간 루틴·애드센스·그래프)</summary>
+    <section>
+      <h2 class="section-title">주간 발행 루틴 · <span id="routine-week-label"></span></h2>
+      <div class="routine-row" id="routine-row"></div>
+    </section>
 
-  <section>
-    <h2 class="section-title">애드센스 승인 현황</h2>
-    <div class="highlight-card" id="highlight-card"></div>
-  </section>
+    <section>
+      <h2 class="section-title">애드센스 승인 현황</h2>
+      <div class="highlight-card" id="highlight-card"></div>
+    </section>
 
-  <section>
-    <h2 class="section-title">그룹별 요약 (최근 7일)</h2>
-    <div class="group-grid" id="group-grid"></div>
-    <div id="upcoming-wrap" style="margin-top:10px;"></div>
-  </section>
+    <section>
+      <h2 class="section-title">그룹별 요약 (최근 7일)</h2>
+      <div class="group-grid" id="group-grid"></div>
+      <div id="upcoming-wrap" style="margin-top:10px;"></div>
+    </section>
 
-  <section>
-    <h2 class="section-title">채널별 추이</h2>
-    <div class="chart-controls">
-      <div class="seg" id="group-tabs"></div>
-      <div class="seg" id="period-seg">
-        <button data-period="week" class="active">주간</button>
-        <button data-period="month">월간</button>
+    <section>
+      <h2 class="section-title">채널별 추이</h2>
+      <div class="chart-controls">
+        <div class="seg" id="group-tabs"></div>
+        <div class="seg" id="period-seg">
+          <button data-period="week" class="active">주간</button>
+          <button data-period="month">월간</button>
+        </div>
       </div>
-    </div>
-    <div class="chart-card">
-      <canvas id="trend-chart" height="260"></canvas>
-      <div id="chart-empty" style="display:none;color:var(--text-muted);font-size:13px;padding:20px 0;text-align:center;">
-        표시할 데이터가 없습니다.
+      <div class="chart-card">
+        <canvas id="trend-chart" height="260"></canvas>
+        <div id="chart-empty" style="display:none;color:var(--text-muted);font-size:13px;padding:20px 0;text-align:center;">
+          표시할 데이터가 없습니다.
+        </div>
+        <div class="legend-row" id="chart-legend"></div>
       </div>
-      <div class="legend-row" id="chart-legend"></div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2 class="section-title">
-      원본 데이터
-      <button class="table-toggle" id="table-toggle">표로 보기</button>
-    </h2>
-    <div id="table-wrap" style="display:none; overflow-x:auto;">
-      <table class="data-table" id="data-table"></table>
-    </div>
-  </section>
+    <section>
+      <h2 class="section-title">
+        원본 데이터
+        <button class="table-toggle" id="table-toggle">표로 보기</button>
+      </h2>
+      <div id="table-wrap" style="display:none; overflow-x:auto;">
+        <table class="data-table" id="data-table"></table>
+      </div>
+    </section>
+
+  </details>
 
   <footer class="foot">NAITE · 정적 대시보드 · GitHub Pages</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="assets/config.js"></script>
+<script src="assets/status.js"></script>
 <script src="assets/sample-data.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/dashboard.js"></script>

@@ -315,3 +315,28 @@ footer.foot {
   .group-grid { grid-template-columns: 1fr; }
   .highlight-card .goal { margin-left: 0; text-align: left; }
 }
+
+/* 채널별 예약 소진일 · 다음 준비물 */
+#status-count { font-weight: 600; text-transform: none; letter-spacing: normal; color: var(--text-secondary); }
+#status-count.is-urgent { color: var(--status-critical); font-weight: 700; }
+.status-row {
+  border: 1px solid var(--card-border);
+  border-left: 5px solid var(--status-good);
+  background: var(--surface-1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.status-row.role-warning { border-left-color: var(--status-warning); }
+.status-row.role-critical {
+  border-left-color: var(--status-critical);
+  background: color-mix(in srgb, var(--status-critical) 7%, var(--surface-1));
+}
+.status-row .s-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.status-row .s-name { font-weight: 700; font-size: 15px; }
+.status-row .s-until { margin-left: auto; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.status-row .s-next { margin-top: 6px; font-size: 13px; color: var(--text-primary); }
+.status-row .s-next span { color: var(--text-muted); font-size: 12px; margin-right: 4px; }
+.status-foot { font-size: 12px; color: var(--text-muted); margin: 4px 2px 0; }
+#more-stats { margin-top: 20px; }
+#more-stats > summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); padding: 8px 2px; }

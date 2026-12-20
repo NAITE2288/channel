@@ -100,3 +100,22 @@ function reserveQueueStyle(count) {
   if (count <= RESERVE_WARNING_THRESHOLD_COUNT) return { role: "warning", label };
   return { role: "good", label };
 }
+
+// ============================================================
+// 화면 맨 위 "채널별 예약 소진일 · 다음 준비물"에 보여 줄 채널
+// ------------------------------------------------------------
+// 실제로 발행을 돌리고 있는 채널만 넣습니다. 멈춘 채널까지 넣으면
+// 빨간불만 늘어 화면을 안 보게 되므로, 다시 운영할 때 여기에 추가하세요.
+// mode
+//   daily-auto : 루틴이 매일 당일 예약을 거는 채널 (마지막 예약일로 판단)
+//   queue      : 글을 여러 편 미리 예약해 두는 채널 (예약 소진일 + 남은 초안)
+//   weekly     : 주 1회 정해진 요일에 나가는 채널 (weekday 0=일 ... 2=화)
+// name 은 일별데이터 탭 "채널" 칸과 글자까지 같아야 합니다.
+// ============================================================
+const TRACKED_CHANNELS = [
+  { name: "스레드⑤", mode: "daily-auto", routine: "쓰레드·인스타 매일 루틴", routineTime: "18:47 루틴" },
+  { name: "인스타⑥ (@naite.46)", label: "인스타⑥", mode: "daily-auto", routine: "쓰레드·인스타 매일 루틴", routineTime: "18:47 루틴" },
+  { name: "티스토리④", mode: "queue", urgentDays: 3, warnDays: 7 },
+  { name: "티스토리③", mode: "queue", urgentDays: 3, warnDays: 7 },
+  { name: "카카오⑦", mode: "weekly", weekday: 2, draftRoutine: "금요일 초안 루틴" },
+];
